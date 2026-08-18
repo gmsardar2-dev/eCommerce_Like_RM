@@ -1,0 +1,41 @@
+import { ProductCard } from "@/components/ProductCard";
+import StorefrontLayout from "@/components/StorefrontLayout";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { trpc } from "@/lib/trpc";
+import { ChevronLeft, ChevronRight, FilterX, Search, SlidersHorizontal, Star } from "lucide-react";
+import { FormEvent, useMemo, useState } from "react";
+import { useLocation } from "wouter";
+
+function readParams(location: string) { return new URLSearchParams(location.split("?")[1] ?? ""); }
+
+export default function Catalog() {
+  const [location, setLocation] = useLocation();
+  const params = useMemo(() => readParams(location), [location]);
+  const [draftQuery, setDraftQuery] = useState(params.get("q") ?? "");
+  const page = Math.max(1, Number(params.get("page") ?? 1));
+  const query = params.get("q") ?? undefined;
+  const categorySlug = params.get("category") ?? undefined;
+  const availability = params.get("availability") === "in_stock" ? "in_stock" : "all";
+  const sort = (params.get("sort") as "newest" | "price_asc" | "price_desc" | "rating" | "name" | null) ?? "newest";
+  const minPriceCents = params.get("minPrice") ? Number(params.get("minPrice")) * 100 : undefined;
+  const maxPriceCents = params.get("maxPrice") ? Number(params.get("maxPrice")) * 100 : undefined;
+  const minRating = params.get("rating") ? Number(params.get("rating")) : undefined;
+  const { data: categories = [] } = trpc.catalog.categories.useQuery();
+  const catalog = trpc.catalog.list.useQuery({ page, pageSize: 12, query, categorySlug, availability, sort, minPriceCents, maxPriceCents, minRating });
+
+  const update = (changes: Record<string, string | undefined>) => {
+    const next = readParams(location);
+    Object.entries(changes).forEach(([key, value]) => value ? next.set(key, value) : next.delete(key));
+    if (!Object.hasOwn(changes, "page")) next.delete("page");
+    setLocation(`/catalog${next.toString() ? `?${next.toString()}` : ""}`);
+  };
+  const submitSearch = (event: FormEvent) => { event.preventDefault(); update({ q: draftQuery.trim() || undefined }); };
+  const clearFilters = () => { setDraftQuery(""); setLocation("/catalog"); };
+  const pages = Math.max(1, Math.ceil((catalog.data?.total ?? 0) / 12));
+
+  return <StorefrontLayout><section className="border-b border-[#e5e0d7] bg-[#f3eee4]"><div className="container py-10 sm:py-14"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#39715a]">The collection</p><h1 className="mt-2 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Find something worth keeping.</h1><p className="mt-4 max-w-2xl text-sm leading-6 text-stone-600 sm:text-base">Search the complete collection, narrow it down by category and price, and discover what is ready to ship today.</p></div></section><section className="container py-8"><div className="grid gap-7 lg:grid-cols-[260px_1fr]"><aside className="rounded-2xl border border-[#e5e0d7] bg-white p-5 lg:sticky lg:top-24 lg:h-fit"><div className="flex items-center justify-between"><h2 className="flex items-center gap-2 font-semibold"><SlidersHorizontal className="h-4 w-4 text-[#125c43]" /> Filters</h2><button onClick={clearFilters} className="text-xs font-semibold text-[#125c43] hover:underline">Reset</button></div><form onSubmit={submitSearch} className="mt-5"><Label htmlFor="catalog-search" className="text-xs font-bold uppercase tracking-wide text-stone-500">Keywords</Label><div className="relative mt-2"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" /><Input id="catalog-search" value={draftQuery} onChange={event => setDraftQuery(event.target.value)} className="pl-9" placeholder="Title, brand, SKU…" /></div></form><div className="mt-6"><Label className="text-xs font-bold uppercase tracking-wide text-stone-500">Category</Label><div className="mt-2 grid gap-1"><button onClick={() => update({ category: undefined })} className={`rounded-lg px-2 py-1.5 text-left text-sm ${!categorySlug ? "bg-[#e7f0e7] font-semibold text-[#125c43]" : "text-stone-600 hover:bg-[#f6f3ed]"}`}>All categories</button>{categories.map(category => <button key={category.id} onClick={() => update({ category: category.slug })} className={`rounded-lg px-2 py-1.5 text-left text-sm ${categorySlug === category.slug ? "bg-[#e7f0e7] font-semibold text-[#125c43]" : "text-stone-600 hover:bg-[#f6f3ed]"}`}>{category.name}</button>)}</div></div><div className="mt-6"><Label className="text-xs font-bold uppercase tracking-wide text-stone-500">Price range (৳)</Label><div className="mt-2 grid grid-cols-2 gap-2"><Input type="number" min="0" defaultValue={params.get("minPrice") ?? ""} onBlur={event => update({ minPrice: event.target.value || undefined })} placeholder="Min" /><Input type="number" min="0" defaultValue={params.get("maxPrice") ?? ""} onBlur={event => update({ maxPrice: event.target.value || undefined })} placeholder="Max" /></div></div><div className="mt-6"><Label className="text-xs font-bold uppercase tracking-wide text-stone-500">Rating</Label><div className="mt-2 grid gap-1">{[4,3,2].map(value => <button key={value} onClick={() => update({ rating: minRating === value ? undefined : String(value) })} className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-sm ${minRating === value ? "bg-[#e7f0e7] font-semibold text-[#125c43]" : "text-stone-600 hover:bg-[#f6f3ed]"}`}><Star className="h-3.5 w-3.5 fill-[#e6a32b] text-[#e6a32b]" /> {value}+ stars</button>)}</div></div><label className="mt-6 flex cursor-pointer items-center gap-2 text-sm text-stone-700"><input type="checkbox" checked={availability === "in_stock"} onChange={event => update({ availability: event.target.checked ? "in_stock" : undefined })} className="h-4 w-4 rounded border-stone-300 accent-[#125c43]" /> In stock only</label></aside><div><div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center"><p className="text-sm text-stone-600">{catalog.isLoading ? "Finding products…" : `${catalog.data?.total ?? 0} product${(catalog.data?.total ?? 0) === 1 ? "" : "s"} found`}</p><Select value={sort} onValueChange={value => update({ sort: value })}><SelectTrigger className="w-full bg-white sm:w-52"><SelectValue placeholder="Sort products" /></SelectTrigger><SelectContent><SelectItem value="newest">Newest first</SelectItem><SelectItem value="price_asc">Price: low to high</SelectItem><SelectItem value="price_desc">Price: high to low</SelectItem><SelectItem value="rating">Highest rated</SelectItem><SelectItem value="name">Name: A–Z</SelectItem></SelectContent></Select></div>{catalog.isLoading ? <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{Array.from({ length: 8 }).map((_, index) => <Skeleton key={index} className="h-96 rounded-2xl bg-[#eee9df]" />)}</div> : null}{!catalog.isLoading && catalog.data?.items.length ? <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{catalog.data.items.map(product => <ProductCard key={product.id} product={product} />)}</div> : null}{!catalog.isLoading && !catalog.data?.items.length ? <div className="rounded-2xl border border-dashed border-[#d8d0c1] bg-white px-6 py-16 text-center"><FilterX className="mx-auto h-8 w-8 text-[#9b8d76]" /><h2 className="mt-4 text-xl font-semibold">No matching products</h2><p className="mt-2 text-sm text-stone-500">Try changing your filters or search phrase.</p><Button variant="outline" onClick={clearFilters} className="mt-5">Clear filters</Button></div> : null}{pages > 1 ? <div className="mt-10 flex items-center justify-center gap-3"><Button variant="outline" size="sm" disabled={page === 1} onClick={() => update({ page: String(page - 1) })}><ChevronLeft className="mr-1 h-4 w-4" /> Previous</Button><span className="text-sm text-stone-600">Page {page} of {pages}</span><Button variant="outline" size="sm" disabled={page >= pages} onClick={() => update({ page: String(page + 1) })}>Next <ChevronRight className="ml-1 h-4 w-4" /></Button></div> : null}</div></div></section></StorefrontLayout>;
+}

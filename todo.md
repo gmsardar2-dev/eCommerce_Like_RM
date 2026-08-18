@@ -1,0 +1,25 @@
+# Project TODO
+
+- [x] Define the platform architecture, domain vocabulary, database model, security boundaries, and visual design system.
+- [x] Create the MySQL/Drizzle schema and migration SQL for categories, products, product images, carts, cart items, addresses, orders, order items, reviews, and audit metadata.
+- [x] Implement secure, role-aware backend procedures for catalog browsing, search, filters, product details, authenticated accounts, carts, checkout, cash-on-delivery orders, reviews, and administration.
+- [x] Implement storage-backed product image upload, image metadata persistence, validation, and administrator image-management procedures.
+- [x] Implement the administrator product image-management UI with file picker, image preview, alt text, ordering, delete controls, and feedback states.
+- [x] Implement the responsive public homepage with hero content, category highlights, promotional content, featured products, and clear storefront navigation.
+- [x] Implement the product catalog with category browsing, keyword search, price/rating/availability filters, pagination, and sorting.
+- [x] Implement the product detail page with image gallery, full description, aggregate rating, purchaser reviews, stock state, and add-to-cart controls.
+- [x] Implement account authentication entry points, profile management, address management, and user order-history pages.
+- [x] Implement a session-persistent shopping cart with quantity updates, item removal, stock validation, and totals.
+- [x] Implement the checkout flow with shipping address capture, delivery-method selection, cash-on-delivery payment, order summary, and confirmation state.
+- [x] Complete administrator order-status updates through the defined lifecycle while preserving the finished customer order-tracking experience.
+- [x] Implement an authenticated purchaser-only review and rating workflow with review moderation controls; do not create fabricated reviews or ratings.
+- [x] Implement the administrator dashboard with sales metrics, recent orders, and role-gated navigation.
+- [x] Implement administrative CRUD interfaces for categories and products, plus the required image upload/ordering, order fulfilment, user-access, and review-moderation workflows.
+- [x] Add unit tests for catalog filtering, cart calculations, checkout validation, permissions, product lifecycle, and order-status transitions.
+- [x] Create sample catalog/category data that contains no fabricated customer reviews, ratings, orders, or user accounts.
+- [x] Create Ubuntu production configuration, database migration/seed scripts, environment templates, Nginx/HTTPS/PM2 deployment files, and a step-by-step deployment guide.
+- [x] Create the Android client source, Android package configuration, verified debug APK build, release APK/AAB build instructions, and a Play Store submission guide.
+- [ ] Produce the final signed production AAB/APK after the owner supplies the live HTTPS domain and securely creates or provides the release upload key.
+- [x] Verify type safety, run automated tests, inspect desktop/mobile storefront and admin screens, and prepare the complete project package.
+- [x] Run and record a post-seed visual review of homepage/catalog merchandising and branded empty states.
+- [x] Re-verify catalogue search, category, price, rating, availability, sorting, and pagination controls against populated data.

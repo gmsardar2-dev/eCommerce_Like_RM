@@ -1,0 +1,22 @@
+# Copy this file to .env on the Ubuntu server. Do not commit the resulting .env file.
+NODE_ENV=production
+PORT=3000
+DATABASE_URL=mysql://pagepine:REPLACE_WITH_A_STRONG_DATABASE_PASSWORD@127.0.0.1:3306/pagepine
+JWT_SECRET=REPLACE_WITH_A_LONG_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
+
+# Configure every S3 field below for self-hosted product-image upload.
+S3_BUCKET=page-and-pine-media
+S3_REGION=auto
+S3_ENDPOINT=https://YOUR-S3-COMPATIBLE-ENDPOINT
+S3_FORCE_PATH_STYLE=false
+S3_ACCESS_KEY_ID=REPLACE_WITH_STORAGE_ACCESS_KEY
+S3_SECRET_ACCESS_KEY=REPLACE_WITH_STORAGE_SECRET
+S3_PUBLIC_BASE_URL=https://cdn.example.com/page-and-pine-media
+
+# Optional OAuth compatibility. Local email/password authentication does not need these.
+VITE_APP_ID=
+OAUTH_SERVER_URL=
+OWNER_OPEN_ID=
+BUILT_IN_FORGE_API_URL=
+BUILT_IN_FORGE_API_KEY=
+
