@@ -14,6 +14,7 @@ This report records the final verification performed against the Book World eCom
 | Release smoke check | Passed | The home page, catalogue page, and `catalog.categories` API endpoint all returned HTTP 200. |
 | Starter catalogue seed | Passed | `pnpm db:seed` completed idempotently and exits cleanly. |
 | Android debug build | Passed | The Android project compiled to a debug APK using Android SDK API 36 and JDK 17. |
+| Android signed release build | Passed | A release APK and AAB were built for `https://shop.bookworld.com` using a 4096-bit RSA temporary Book World upload certificate; APK v2 signature verification passed and the AAB signer certificate was inspected. |
 
 The unit and integration tests cover checkout and cart totals, invalid monetary and quantity values, order-status transitions, verified-review eligibility, case-insensitive catalogue search normalization, catalogue search/category/price/rating/stock/sort/pagination behavior, administrator access denial, and partial product-update behavior.
 
@@ -33,9 +34,13 @@ The seeded catalogue was queried through the running API. The following flows re
 
 Desktop and 375 px mobile captures were reviewed after seeding. The homepage has populated featured-product and new-arrival shelves, editorial category tiles, and branded guidance panels. The catalogue shows the filter panel and six starter products; the product detail page shows the gallery, stock indicator, quantity control, cash-on-delivery panel, and an explicit empty genuine-review state. The empty cart is presented as an intentional branded state rather than a raw placeholder. The mobile administrator overview keeps the most important operational metrics and the product-creation action visible without horizontal overflow.
 
-## Remaining Owner-Controlled Release Step
+## Signing-Key Release Control
 
-The supplied Android APK is a verified **debug** build for device testing. Google Play production submission requires a live HTTPS storefront URL and a release upload key controlled by the store owner. Follow [ANDROID_PLAY_STORE.md](./ANDROID_PLAY_STORE.md) to create the owner-controlled key, configure the live URL, create a signed Android App Bundle (AAB), and submit it through Play Console.
+The supplied Android APK and AAB are signed release artifacts configured for `https://shop.bookworld.com`. They use a **temporary demo upload key** created at the owner’s request. Before any real Play Console upload, move the keystore into owner-controlled secure storage, change its keystore and key passwords, record the certificate fingerprint in the Play Console workflow, and retain an offline recovery copy.
+
+> **Deployment prerequisite:** At release verification time, `shop.bookworld.com` did not resolve in public DNS. Deploy the Book World service, create the public DNS record, and provision a valid HTTPS certificate before testing the host-configured Android app on a device or uploading it to Play Console.
+
+Follow [ANDROID_PLAY_STORE.md](./ANDROID_PLAY_STORE.md) for the exact owner-controlled signing and submission process.
 
 ## Handover References
 
