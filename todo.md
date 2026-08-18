@@ -19,7 +19,8 @@
 - [x] Create sample catalog/category data that contains no fabricated customer reviews, ratings, orders, or user accounts.
 - [x] Create Ubuntu production configuration, database migration/seed scripts, environment templates, Nginx/HTTPS/PM2 deployment files, and a step-by-step deployment guide.
 - [x] Create the Android client source, Android package configuration, verified debug APK build, release APK/AAB build instructions, and a Play Store submission guide.
-- [ ] Produce the final signed production AAB/APK after the owner supplies the live HTTPS domain and securely creates or provides the release upload key.
+- [x] Configure the Android client and release guide for https://shop.bookworld.com, then verify the host-configured debug APK build.
+- [ ] Produce the final signed production AAB/APK after the owner securely creates, provides, or explicitly authorizes generation of the release upload key.
 - [x] Verify type safety, run automated tests, inspect desktop/mobile storefront and admin screens, and prepare the complete project package.
 - [x] Run and record a post-seed visual review of homepage/catalog merchandising and branded empty states.
 - [x] Re-verify catalogue search, category, price, rating, availability, sorting, and pagination controls against populated data.

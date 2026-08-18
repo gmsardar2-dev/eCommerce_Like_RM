@@ -11,11 +11,11 @@ The app enables the web capabilities needed by the commerce UI—JavaScript, DOM
 | Package ID | `com.pageandpine.shop` | Change only before the first Play submission if you own another identifier |
 | Minimum Android version | Android 8.0, API 26 | Retain unless product support requirements differ |
 | Compile/target API | Android 16, API 36 | Keep current at release time |
-| Store base URL | `https://YOUR_DOMAIN` | Replace with the live HTTPS storefront URL |
+| Store base URL | `https://shop.bookworld.com` | Configured production HTTPS storefront URL |
 | Debug output | APK | Suitable for local device testing only |
 | Release output | AAB, signed with upload key | Upload to Google Play Console |
 
-> **Important:** The client cannot operate until the web storefront has been deployed to a real HTTPS domain. Replace `YOUR_DOMAIN` in `android/app/build.gradle.kts`, then rebuild. Do not ship a build with the placeholder URL.
+> **Important:** The client is configured for `https://shop.bookworld.com`. Before distribution, confirm that this host is deployed with a valid TLS certificate and routes to the production Book World storefront. Do not ship the application until that host is live.
 
 ## 1. Install the Android build prerequisites
 
@@ -25,7 +25,7 @@ The project targets API 36 because Google Play’s published requirement says th
 
 ## 2. Configure the production URL and perform a debug build
 
-In `android/app/build.gradle.kts`, replace the `STORE_URL` literal with your fully deployed URL. It must start with `https://` and must exactly match the host used by Nginx and the TLS certificate. Then open `android/` in Android Studio, complete the Gradle sync, select a device or emulator, and run the `app` configuration.
+The `STORE_URL` literal in `android/app/build.gradle.kts` is configured for `https://shop.bookworld.com`. It must exactly match the host used by Nginx and the TLS certificate. Then open `android/` in Android Studio, complete the Gradle sync, select a device or emulator, and run the `app` configuration.
 
 For a command-line build, use the Gradle wrapper after Android Studio has generated it or after you add the standard Gradle wrapper files:
 

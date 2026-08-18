@@ -22,9 +22,9 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
-        // Replace this HTTPS domain before creating a release. The app deliberately
-        // accepts in-app navigation only to this host and its www subdomain.
-        buildConfigField("String", "STORE_URL", "\"https://YOUR_DOMAIN\"")
+        // The app deliberately accepts in-app navigation only to this production
+        // storefront host and its www subdomain.
+        buildConfigField("String", "STORE_URL", "\"https://shop.bookworld.com\"")
     }
 
     signingConfigs {
