@@ -173,7 +173,7 @@ function DashboardLayoutContent({
               {!isCollapsed ? (
                 <div className="flex items-center gap-2 min-w-0">
                     <span className="font-serif font-semibold tracking-tight truncate">
-                    Page & Pine
+                    Book World
                   </span>
                 </div>
               ) : null}

@@ -2,7 +2,7 @@
 
 ## What the Android client provides
 
-The `android/` directory contains a Kotlin Android application that securely loads the deployed Page & Pine storefront in a native application shell. It preserves the same product catalogue, authentication, cart, cash-on-delivery checkout, customer order history, and administrator image-upload workflow as the web application because it uses the same deployed store. It is intentionally **not** a static demo or a duplicated catalog.
+The `android/` directory contains a Kotlin Android application that securely loads the deployed Book World storefront in a native application shell. It preserves the same product catalogue, authentication, cart, cash-on-delivery checkout, customer order history, and administrator image-upload workflow as the web application because it uses the same deployed store. It is intentionally **not** a static demo or a duplicated catalog.
 
 The app enables the web capabilities needed by the commerce UI—JavaScript, DOM storage, selected-document upload, pull-to-refresh, and back-stack navigation—but it restricts in-app browsing to the configured HTTPS store domain. Links to other domains open in the user’s external browser. It uses no `addJavascriptInterface` bridge, disables clear-text transport, disables arbitrary file access, and enables Safe Browsing when the installed WebView supports it. Android’s guidance states that JavaScript is disabled in WebView by default and warns against exposing a JavaScript interface to untrusted content; the implementation uses JavaScript only for the controlled, configured store host. [1]
 

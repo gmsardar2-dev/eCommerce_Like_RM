@@ -2,7 +2,7 @@
 
 ## Scope
 
-This report records the final verification performed against the Page & Pine eCommerce platform after the starter catalogue was seeded. The sample catalogue contains products and categories only. It deliberately contains **no fabricated customer accounts, orders, customer ratings, or customer reviews**.
+This report records the final verification performed against the Book World eCommerce platform after the starter catalogue was seeded. The sample catalogue contains products and categories only. It deliberately contains **no fabricated customer accounts, orders, customer ratings, or customer reviews**.
 
 ## Automated Verification
 
