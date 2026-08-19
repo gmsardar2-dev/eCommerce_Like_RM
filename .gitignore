@@ -112,3 +112,13 @@ temp/
 # Manus version file (auto-generated, not part of source)
 client/public/__manus__/version.json
 .project-config.json
+
+# Android generated output and signing material
+android/.gradle/
+android/.kotlin/
+android/app/build/
+android/release.properties
+*.jks
+*.keystore
+*.apk
+*.aab
