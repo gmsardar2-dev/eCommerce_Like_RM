@@ -24,7 +24,7 @@
 - [ ] Deploy https://shop.bookworld.com with working public DNS, valid HTTPS, and the Book World storefront before device testing or Play Console release of the host-configured Android app.
 - [x] Package the complete source archive, signed Android APK/AAB, temporary keystore handover files, integrity checksums, and local testing instructions.
 - [x] Deliver the packaged source archive, Android release kit, and integrity manifests to the user.
-- [ ] Export the clean Book World source project to a GitHub repository and verify the pushed commit.
+- [x] Export the clean Book World source project to a GitHub repository and verify the pushed commit.
 - [x] Verify type safety, run automated tests, inspect desktop/mobile storefront and admin screens, and prepare the complete project package.
 - [x] Run and record a post-seed visual review of homepage/catalog merchandising and branded empty states.
 - [x] Re-verify catalogue search, category, price, rating, availability, sorting, and pagination controls against populated data.
